@@ -180,10 +180,10 @@
                             </button>
                         </div>
                         <span class="campo-hint">Mínimo 8 caracteres, al menos una letra y un número</span>
-                    </div>
+                    </div>s
 
                     <!-- CAPTCHA -->
-                    <div class="g-recaptcha" data-sitekey="6Ld6CeQsAAAAAKp1exLv1W6X-cSmJXhv20RzFiwq"
+                    <div class="g-recaptcha" data-sitekey="6Lfbsz4uAAAAAErtzJEj0njutwMcRpLreki-VS67"
                         data-callback="captchaCallbackRegistro" style="margin-bottom: 1rem;">
                     </div>
 
