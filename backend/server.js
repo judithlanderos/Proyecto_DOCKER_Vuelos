@@ -9,7 +9,7 @@ app.use(cors({
     origin: "http://vuelosquetzal.duckdns.org:8080",
     credentials: true
 }));
-
+``
 app.use(express.json());
 
 // Ruta principal

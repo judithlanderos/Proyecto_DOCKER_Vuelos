@@ -77,12 +77,12 @@ app.use(
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
+    rolling: true,
     store: sessionStore,
     cookie: {
       secure: cookieSegura,
       httpOnly: true,
       maxAge: 5 * 60 * 1000,
-      rolling: true,
       sameSite: cookieSegura ? 'none' : 'lax',
     },
   }),
