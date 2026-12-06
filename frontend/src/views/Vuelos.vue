@@ -615,11 +615,20 @@ const cerrarModal = () => { mostrarModal.value = false }
 
 const calcularLlegada = () => {
     if (!form.value.fecha_salida || !form.value.id_ruta) return
-    const ruta = rutas.value.find(r => r.id_ruta === form.value.id_ruta)
+
+    const ruta = rutas.value.find(
+        r => String(r.id_ruta) === String(form.value.id_ruta)
+    )
     if (!ruta) return
+
     const salida = new Date(form.value.fecha_salida)
-    salida.setMinutes(salida.getMinutes() + ruta.duracion_estimada)
-    form.value.fecha_llegada = salida.toISOString().slice(0, 16)
+    salida.setMinutes(salida.getMinutes() + Number(ruta.duracion_estimada))
+
+    const dosDigitos = n => String(n).padStart(2, '0')
+
+    form.value.fecha_llegada =
+        `${salida.getFullYear()}-${dosDigitos(salida.getMonth() + 1)}-${dosDigitos(salida.getDate())}` +
+        `T${dosDigitos(salida.getHours())}:${dosDigitos(salida.getMinutes())}`
 }
 
 const cargarTripulacionDisponible = async () => {
@@ -651,6 +660,7 @@ const guardarTripulacion = async () => {
 }
 
 const guardarVuelo = async () => {
+    console.log('Datos del vuelo:', JSON.stringify(form.value))
     if (!form.value.codigo_vuelo.trim()) { error.value = 'El código de vuelo es obligatorio.'; return }
     if (!form.value.fecha_salida) { error.value = 'La fecha de salida es obligatoria.'; return }
     if (!form.value.fecha_llegada) { error.value = 'La fecha de llegada es obligatoria.'; return }
