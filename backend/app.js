@@ -28,9 +28,16 @@ app.set('trust proxy', 1);
 app.use(helmet());
 
 // ─── Seguridad: CORS — solo permite peticiones del frontend ──
+const origenesPermitidos = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "https://sanchezreyeslaura-reserva-vuelos-frontend.onrender.com",
+  ...(process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(",") : []),
+];
+
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://localhost:5174", "https://sanchezreyeslaura-reserva-vuelos-frontend.onrender.com"],
+    origin: origenesPermitidos,
     credentials: true,
   }),
 );
@@ -59,6 +66,9 @@ if (process.env.NODE_ENV === 'production') {
     database: process.env.DB_NAME,
   });
 }
+const cookieSegura = process.env.COOKIE_SECURE
+  ? process.env.COOKIE_SECURE === "true"
+  : process.env.NODE_ENV === "production";
 
 app.use(
   session({
@@ -67,11 +77,11 @@ app.use(
     saveUninitialized: false,
     store: sessionStore,
     cookie: {
-      secure: process.env.NODE_ENV === 'production',
+      secure: cookieSegura,
       httpOnly: true,
       maxAge: 5 * 60 * 1000,
       rolling: true,
-      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+      sameSite: cookieSegura ? 'none' : 'lax',
     },
   }),
 );
@@ -105,4 +115,5 @@ sequelize
   })
   .catch((err) => {
     console.error("Error al conectar con la BD:", err);
+    process.exit(1);
   });
