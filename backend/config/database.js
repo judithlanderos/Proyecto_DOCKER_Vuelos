@@ -14,6 +14,9 @@ const sequelize = new Sequelize(
     port: process.env.DB_PORT,
     dialect: 'mysql',
     logging: false,
+    dialectOptions: {
+      allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY === 'true',
+    },
   }
 );
 

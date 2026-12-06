@@ -64,6 +64,8 @@ if (process.env.NODE_ENV === 'production') {
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
+    allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY === 'true',
+
   });
 }
 const cookieSegura = process.env.COOKIE_SECURE
