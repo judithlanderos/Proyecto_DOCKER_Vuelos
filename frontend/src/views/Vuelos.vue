@@ -243,7 +243,7 @@
                                         <line x1="3" y1="10" x2="21" y2="10" />
                                     </svg>
                                     <input type="datetime-local" v-model="form.fecha_salida"
-                                        :min="modoEdicion ? '' : fechaMinima" @change="calcularLlegada" />
+                                        :min="modoEdicion ? undefined : fechaMinima" @change="calcularLlegada" />
                                 </div>
                             </div>
                             <div class="form-group">
@@ -604,11 +604,13 @@ const abrirModalEditar = async (id) => {
         tripForm.value.auxiliar2 = aux[1]?.id_tripulacion || ''
     } catch { }
 }
-
 const fechaMinima = computed(() => {
     const d = new Date()
     d.setHours(d.getHours() + 24)
-    return d.toISOString().slice(0, 16)
+
+    const dosDigitos = n => String(n).padStart(2, '0')
+
+    return `${d.getFullYear()}-${dosDigitos(d.getMonth() + 1)}-${dosDigitos(d.getDate())}T${dosDigitos(d.getHours())}:${dosDigitos(d.getMinutes())}`
 })
 
 const cerrarModal = () => { mostrarModal.value = false }
