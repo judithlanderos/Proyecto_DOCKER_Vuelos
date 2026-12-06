@@ -17,7 +17,9 @@ document.head.appendChild(style);
 // ─── Interceptor global — maneja sesión expirada ─────────────
 axios.interceptors.response.use(
   (response) => {
-    reiniciarTemporizador();
+     if (!response.config?.url?.includes("/api/auth/ping")) {
+      reiniciarTemporizador();
+    }
     return response;
   },
   (error) => {
@@ -67,7 +69,12 @@ const iniciarTemporizador = () => {
         clearTimeout(avisoTimer);
         localStorage.removeItem("usuario");
         localStorage.setItem("sessionExpired", "true");
-        router.push("/login");
+        axios
+          .post(
+            `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/auth/logout`,
+          )
+          .catch(() => {});
+        router.push("/login");      
       }
     },
     5 * 60 * 1000,
@@ -120,10 +127,21 @@ export const obtenerCsrfToken = async () => {
 export { iniciarTemporizador };
 
 // ─── Eventos que reinician el temporizador ───────────────────
-window.addEventListener("mousemove", reiniciarTemporizador);
-window.addEventListener("keydown", reiniciarTemporizador);
-window.addEventListener("click", reiniciarTemporizador);
+let ultimoReinicio = 0;
+const reiniciarPorActividad = () => {
+  const ahora = Date.now();
+  if (ahora - ultimoReinicio < 1000) return;
+  ultimoReinicio = ahora;
+  reiniciarTemporizador();
+};
 
+["mousemove", "keydown", "click", "scroll", "touchstart", "input"].forEach(
+  (ev) =>
+    window.addEventListener(ev, reiniciarPorActividad, {
+      passive: true,
+      capture: true,
+    }),
+);
 // ─── Si ya hay sesión activa al cargar la app ─────────────────
 if (localStorage.getItem("usuario")) {
   iniciarTemporizador();
