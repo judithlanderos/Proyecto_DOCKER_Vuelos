@@ -6,7 +6,7 @@ const app = express();
 
 //app.use(cors());
 app.use(cors({
-    origin: "http://vuelosquetzal.duckdns.org:8080",
+    origin: "http://vuelosquetzal.duckdns.org",
     credentials: true
 }));
 ``
