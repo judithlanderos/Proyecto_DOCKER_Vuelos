@@ -29,9 +29,9 @@ app.use(helmet());
 
 // ─── Seguridad: CORS — solo permite peticiones del frontend ──
 const origenesPermitidos = [
+  "http://vuelosquetzal.duckdns.org",
   "http://localhost:5173",
   "http://localhost:5174",
-  "https://sanchezreyeslaura-reserva-vuelos-frontend.onrender.com",
   ...(process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(",") : []),
 ];
 
@@ -41,6 +41,10 @@ app.use(
     credentials: true,
   }),
 );
+app.options(/.*/, cors({
+  origin: origenesPermitidos,
+  credentials: true,
+}));
 
 // ─── Parseo de JSON y formularios ───────────────────────────
 app.use(express.json());
