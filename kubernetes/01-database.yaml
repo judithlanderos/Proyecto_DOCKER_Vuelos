@@ -29,6 +29,17 @@ spec:
         ports: [{ containerPort: 3306 }]
         envFrom:
         - secretRef: { name: vuelos-secret }
+        resources:
+          requests: { cpu: 100m, memory: 256Mi }
+          limits: { memory: 768Mi }
+        readinessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - mysqladmin ping -h 127.0.0.1 -uroot -p"$MYSQL_ROOT_PASSWORD"
+          initialDelaySeconds: 20
+          periodSeconds: 10
         volumeMounts:
         - name: data
           mountPath: /var/lib/mysql
@@ -37,10 +48,9 @@ spec:
         persistentVolumeClaim: { claimName: database-pvc }
 ---
 apiVersion: v1
-kind: Servicegit
+kind: Service
 metadata:
   name: database
 spec:
   selector: { app: database }
   ports: [{ port: 3306 }]
-  
