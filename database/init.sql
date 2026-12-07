@@ -102,7 +102,7 @@ CREATE TABLE `pagos` (
     REFERENCES `grupo_reserva` (`id_grupo`)
 ) ENGINE=InnoDB AUTO_INCREMENT=32 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-DROP TABLE IF EXISTS `aeropuertos`;
+DROP TABLE IF EXISTS `rutas`;
 
 DROP TABLE IF EXISTS `rutas`;
 CREATE TABLE `rutas` (
